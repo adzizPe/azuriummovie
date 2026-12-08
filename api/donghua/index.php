@@ -42,7 +42,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
     donghuaSendJson(['error' => 'Method not allowed'], 405);
 }
 
-$endpoint = strtolower(trim((string) ($_GET['endpoint'] ?? '')));
+$endpoint = azurium_api_endpoint('donghua');
 if (!in_array($endpoint, DONGHUA_ALLOWED_ENDPOINTS, true)) {
     donghuaSendJson(['error' => 'Endpoint not found'], 404);
 }

@@ -2,6 +2,17 @@
 
 declare(strict_types=1);
 
+// Apache supplies ?endpoint through rewrite; Nginx can preserve the original URI.
+function azurium_api_endpoint(string $service): string
+{
+    $explicit = $_GET['endpoint'] ?? null;
+    if (is_string($explicit)) return strtolower(trim($explicit));
+    $path = parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+    if (!is_string($path)) return '';
+    $pattern = '~^/api/' . preg_quote($service, '~') . '/([a-z]+)/?$~i';
+    return preg_match($pattern, $path, $matches) ? strtolower($matches[1]) : '';
+}
+
 function azurium_root_path(): string
 {
     return dirname(__DIR__);

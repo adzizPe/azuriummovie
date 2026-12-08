@@ -172,7 +172,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
     iptvSendJson(['error' => 'Method not allowed'], 405);
 }
 
-$endpoint = strtolower(trim((string) ($_GET['endpoint'] ?? '')));
+$endpoint = azurium_api_endpoint('iptv');
 if (!in_array($endpoint, IPTV_ALLOWED_ENDPOINTS, true)) {
     iptvSendJson(['error' => 'Endpoint not found'], 404);
 }

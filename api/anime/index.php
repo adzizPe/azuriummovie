@@ -42,7 +42,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
     animeSendJson(['error' => 'Method not allowed'], 405);
 }
 
-$endpoint = strtolower(trim((string) ($_GET['endpoint'] ?? '')));
+$endpoint = azurium_api_endpoint('anime');
 if (!in_array($endpoint, ANIME_ALLOWED_ENDPOINTS, true)) {
     animeSendJson(['error' => 'Endpoint not found'], 404);
 }

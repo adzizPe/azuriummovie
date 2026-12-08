@@ -43,7 +43,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
     sendJson(['error' => 'Method not allowed'], 405);
 }
 
-$endpoint = strtolower(trim((string) ($_GET['endpoint'] ?? '')));
+$endpoint = azurium_api_endpoint('moviebox');
 if (!in_array($endpoint, ALLOWED_ENDPOINTS, true)) {
     sendJson(['error' => 'Endpoint not found'], 404);
 }

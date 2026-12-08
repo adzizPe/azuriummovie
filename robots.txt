@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Sitemap: https://ozancicak.my.id/sitemap.xml
+Sitemap: https://ozan.biz.id/sitemap.xml
